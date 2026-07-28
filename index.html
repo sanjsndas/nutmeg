@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Nutmeg Breadsmith Almanac · authority blog</title>
+  <!-- Font & premium feel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet" />
+  <style>
+    /* ----- reset & base ----- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #fbf7f0;
+      color: #2b241c;
+      font-family: "Inter", sans-serif;
+      line-height: 1.6;
+      padding: 0 1.5rem;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+    .container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    /* ----- brand identity ----- */
+    :root {
+      --nutmeg: #8b5a3a;
+      --nutmeg-light: #b58b6f;
+      --cream: #f5ede4;
+      --ink: #1f1a15;
+      --gold: #c9a87c;
+      --paper: #fcf9f5;
+      --shadow-soft: 0 12px 30px rgba(0,0,0,0.04), 0 6px 12px rgba(0,0,0,0.02);
+    }
+    /* ----- typography ----- */
+    h1, h2, h3, h4, .logo, .nav-link, .card-title, .footer-head {
+      font-family: "Instrument Serif", serif;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+    .logo {
+      font-size: 2.2rem;
+      color: var(--nutmeg);
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .logo span { font-size: 1.9rem; }
+    .logo-symbol {
+      background: var(--nutmeg);
+      color: var(--cream);
+      width: 2.6rem;
+      height: 2.6rem;
+      border-radius: 50% 50% 50% 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      transform: rotate(6deg);
+      margin-right: 0.25rem;
+      box-shadow: 0 4px 10px rgba(139, 90, 58, 0.2);
+    }
+    /* ----- navigation (unique) ----- */
+    .nav-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.8rem 0 1.2rem;
+      border-bottom: 1px solid rgba(139, 90, 58, 0.12);
+      flex-wrap: wrap;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.8rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .nav-links a { transition: color 0.2s; }
+    .nav-links a:hover { color: var(--nutmeg); }
+    .nav-cta {
+      background: var(--nutmeg);
+      color: white !important;
+      padding: 0.5rem 1.5rem;
+      border-radius: 40px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+    .nav-cta:hover { background: #6f462c; }
+    /* ----- homepage architecture : "Almanac Compass" ----- */
+    /* section 1: editorial compass (instead of hero) */
+    .compass-section {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3rem;
+      padding: 3.5rem 0 4rem;
+      background: var(--paper);
+      border-radius: 40px 40px 40px 8px;
+      margin: 2.5rem 0 3rem;
+      box-shadow: var(--shadow-soft);
+      padding: 3rem 3.5rem;
+    }
+    .compass-headline h1 {
+      font-size: 3.8rem;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+    .compass-headline .accent {
+      color: var(--nutmeg);
+      border-bottom: 3px solid var(--gold);
+      padding-bottom: 0.1rem;
+    }
+    .compass-sub {
+      font-size: 1.2rem;
+      color: #4e3f34;
+      margin-top: 1.2rem;
+      max-width: 90%;
+      font-weight: 350;
+    }
+    .compass-meta {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 2rem;
+      border-top: 1px solid rgba(0,0,0,0.04);
+      padding-top: 1.8rem;
+    }
+    .compass-meta-item { font-size: 0.9rem; }
+    .compass-meta-item strong { font-weight: 600; color: var(--nutmeg); }
+    .compass-visual {
+      background: #e7dbcc;
+      border-radius: 30px 30px 30px 4px;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200"><circle cx="100" cy="100" r="60" fill="%23b58b6f" opacity="0.3"/><circle cx="80" cy="70" r="20" fill="%23c9a87c" opacity="0.5"/><circle cx="130" cy="120" r="30" fill="%238b5a3a" opacity="0.2"/><path d="M30 180 L170 20 L190 40 L50 190 Z" fill="%23f5ede4" opacity="0.4"/></svg>');
+      background-size: cover;
+      background-blend-mode: overlay;
+      min-height: 220px;
+      display: flex;
+      align-items: flex-end;
+      padding: 1.5rem;
+      color: white;
+      font-weight: 400;
+      font-size: 1.1rem;
+      box-shadow: inset 0 0 0 1px rgba(255,255,240,0.3);
+    }
+    .compass-visual span {
+      background: rgba(31, 26, 21, 0.6);
+      backdrop-filter: blur(3px);
+      padding: 0.4rem 1.4rem;
+      border-radius: 60px;
+      font-family: "Instrument Serif", serif;
+      font-size: 1.4rem;
+      letter-spacing: 0.02em;
+    }
+
+    /* section 2: knowledge grid (instead of featured posts) */
+    .knowledge-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.8rem;
+      margin: 3rem 0 3.5rem;
+    }
+    .knowledge-card {
+      background: white;
+      padding: 2rem 1.8rem 2.2rem;
+      border-radius: 28px 28px 28px 8px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.02), 0 2px 6px rgba(0,0,0,0.02);
+      transition: 0.2s ease;
+      border: 1px solid rgba(139, 90, 58, 0.06);
+    }
+    .knowledge-card:hover { box-shadow: 0 20px 35px rgba(0,0,0,0.04); }
+    .knowledge-card .tag {
+      background: var(--cream);
+      color: var(--nutmeg);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      display: inline-block;
+    }
+    .knowledge-card h3 {
+      font-size: 1.6rem;
+      margin: 0.8rem 0 0.4rem;
+      line-height: 1.2;
+    }
+    .knowledge-card .excerpt {
+      color: #4d4137;
+      font-size: 0.95rem;
+      margin: 0.6rem 0 1.2rem;
+    }
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid #f0e8df;
+      padding-top: 0.9rem;
+      font-size: 0.8rem;
+      color: #6d5d4d;
+    }
+
+    /* section 3: "the grain" — long-form feature */
+    .grain-feature {
+      background: #f3ebe1;
+      border-radius: 48px 48px 48px 12px;
+      padding: 3.5rem 3.8rem;
+      margin: 2.5rem 0 3.8rem;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 3rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.02);
+    }
+    .grain-content h2 {
+      font-size: 2.8rem;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+    .grain-content .byline {
+      display: flex;
+      gap: 1.2rem;
+      font-size: 0.85rem;
+      margin: 0.8rem 0 1.5rem;
+      color: #4f3f32;
+      border-bottom: 1px solid rgba(0,0,0,0.04);
+      padding-bottom: 1rem;
+    }
+    .grain-content p { margin-bottom: 1.4rem; font-size: 1.05rem; }
+    .grain-content table {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(255, 248, 240, 0.5);
+      border-radius: 20px;
+      font-size: 0.9rem;
+    }
+    .grain-content td, .grain-content th {
+      padding: 0.8rem 1rem;
+      border-bottom: 1px solid #dacfc2;
+    }
+    .grain-content th { text-align: left; font-weight: 600; color: var(--nutmeg); }
+    .grain-visual {
+      background: #dacfc2;
+      border-radius: 32px 32px 8px 32px;
+      background-image: radial-gradient(circle at 20% 30%, #c9a87c20 0%, transparent 50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Instrument Serif", serif;
+      font-size: 1.5rem;
+      color: #2b241c;
+      padding: 2rem;
+      background-color: #ede3d7;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100"><rect width="100" height="100" fill="%23ede3d7"/><circle cx="30" cy="40" r="18" fill="%23b58b6f" opacity="0.2"/><circle cx="70" cy="60" r="25" fill="%238b5a3a" opacity="0.2"/><path d="M10 80 L90 20 L95 25 L15 85 Z" fill="%23c9a87c" opacity="0.2"/></svg>');
+      background-size: cover;
+      min-height: 200px;
+    }
+    .grain-visual span {
+      background: rgba(255, 248, 240, 0.75);
+      padding: 0.6rem 2rem;
+      border-radius: 80px;
+      backdrop-filter: blur(2px);
+    }
+
+    /* section 4: almanac archive (instead of latest posts) */
+    .archive-collection {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin: 2rem 0 3.5rem;
+    }
+    .archive-item {
+      display: grid;
+      grid-template-columns: 80px 1fr 0.4fr;
+      align-items: center;
+      background: white;
+      border-radius: 40px 12px 12px 40px;
+      padding: 1rem 1.8rem 1rem 1.2rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+      border-left: 6px solid var(--gold);
+    }
+    .archive-item .num {
+      font-size: 2rem;
+      font-family: "Instrument Serif", serif;
+      color: var(--nutmeg-light);
+      opacity: 0.4;
+    }
+    .archive-item h4 { font-size: 1.3rem; }
+    .archive-item .category {
+      background: var(--cream);
+      padding: 0.2rem 1rem;
+      border-radius: 60px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* footer (unique) */
+    .footer-premium {
+      margin-top: 4rem;
+      padding: 2.5rem 0 1.8rem;
+      border-top: 1px solid rgba(139, 90, 58, 0.15);
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 3rem;
+      font-size: 0.9rem;
+    }
+    .footer-premium .col p { color: #4d3f32; max-width: 260px; margin-top: 0.6rem; }
+    .footer-premium .col strong { font-family: "Instrument Serif", serif; font-size: 1.2rem; color: var(--ink); }
+    .footer-premium .col ul { list-style: none; margin-top: 0.8rem; }
+    .footer-premium .col ul li { margin-bottom: 0.4rem; opacity: 0.8; transition: 0.1s; }
+    .footer-premium .col ul li:hover { opacity: 1; color: var(--nutmeg); }
+    .footer-bottom {
+      border-top: 1px solid #e4dad0;
+      margin-top: 1.5rem;
+      padding: 1.8rem 0 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: #5a4c3d;
+    }
+
+    /* responsive */
+    @media (max-width: 900px) {
+      .compass-section, .grain-feature { grid-template-columns: 1fr; }
+      .knowledge-grid { grid-template-columns: 1fr 1fr; }
+      .footer-premium { grid-template-columns: 1fr 1fr; }
+      .nav-links { gap: 1.2rem; flex-wrap: wrap; }
+    }
+    @media (max-width: 600px) {
+      .knowledge-grid { grid-template-columns: 1fr; }
+      .archive-item { grid-template-columns: 1fr; gap: 0.3rem; border-radius: 20px; }
+      .compass-headline h1 { font-size: 2.4rem; }
+    }
+    /* extras */
+    .btn-outline {
+      border: 1px solid var(--nutmeg);
+      color: var(--nutmeg);
+      padding: 0.4rem 1.6rem;
+      border-radius: 40px;
+      font-weight: 500;
+      transition: 0.15s;
+    }
+    .btn-outline:hover { background: var(--nutmeg); color: white; }
+    .inline-icon { margin-right: 0.3rem; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- header navigation -->
+  <header class="nav-wrapper">
+    <div class="logo">
+      <span class="logo-symbol">✦</span> 
+      Nutmeg <span style="font-weight: 300;">Breadsmith</span>
+      <span style="font-size: 0.9rem; font-family: Inter; font-weight: 300; color: #8b6f56; margin-left: 0.8rem;">Almanac</span>
+    </div>
+    <nav class="nav-links">
+      <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="terms.html">Terms Of Privacy</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+					<li><a href="cookies.html">Cookies Policy</a></li>
+					 <li><a href="categories.html">CATEGORIES</a></li>
+					<li><a href="disclamier.html">DISCLAMIER</a></li>
+    </nav>
+  </header>
+
+  <!-- HOMEPAGE: Almanac Compass (editorial) -->
+  <section class="compass-section">
+    <div class="compass-headline">
+      <h1>The <span class="accent">grain</span> of craft, <br/>the <span class="accent">crumb</span> of knowledge.</h1>
+      <div class="compass-sub">A living archive for bakers, breadsmiths, and flour enthusiasts. Every loaf tells a story.</div>
+      <div class="compass-meta">
+        <div class="compass-meta-item"><strong>→ 1847</strong> &nbsp;est. almanac</div>
+        <div class="compass-meta-item"><strong>● 12</strong> new grains this season</div>
+        <div class="compass-meta-item"><span class="btn-outline" style="padding:0.2rem 1.2rem;">explore</span></div>
+      </div>
+    </div>
+    <div class="compass-visual">
+      <span>“bread is time”</span>
+    </div>
+  </section>
+
+  <!-- knowledge grid (3 cards) -->
+  <section class="knowledge-grid">
+    <div class="knowledge-card">
+      <span class="tag">method</span>
+      <h3>Hydration &amp; the wild yeast</h3>
+      <div class="excerpt">Understanding the alchemy of water, flour, and time. A deep guide to preferments.</div>
+      <div class="card-meta"><span>12 min read</span><span>✧ 64</span></div>
+    </div>
+    <div class="knowledge-card">
+      <span class="tag">terroir</span>
+      <h3>Flour from the Dolomites</h3>
+      <div class="excerpt">High-altitude grains and the mineral tang that transforms sourdough.</div>
+      <div class="card-meta"><span>8 min read</span><span>✧ 23</span></div>
+    </div>
+    <div class="knowledge-card">
+      <span class="tag">bread science</span>
+      <h3>The oven spring paradox</h3>
+      <div class="excerpt">Steam, scoring, and the split-second that defines crust and crumb.</div>
+      <div class="card-meta"><span>15 min read</span><span>✧ 41</span></div>
+    </div>
+  </section>
+
+  <!-- long-form feature: "the grain" (instead of featured post) -->
+  <section class="grain-feature">
+    <div class="grain-content">
+      <h2>The anatomy of a sourdough starter</h2>
+      <div class="byline"><span>by Margot K. · breadsmith</span><span>updated 2026</span></div>
+      <p>For the breadsmith, the starter is not a recipe — it is a companion. A living culture that reflects your kitchen, your flour, your touch. In this deep dive, we explore the microbial symphony behind fermentation, from lactobacillus to wild yeasts, and how to orchestrate them.</p>
+      <table>
+        <tr><th>stage</th><th>duration</th><th>key action</th></tr>
+        <tr><td>build</td><td>4–6h</td><td>refresh at 1:1:1</td></tr>
+        <tr><td>peak</td><td>6–8h</td><td>doubled, dome top</td></tr>
+        <tr><td>maintenance</td><td>daily</td><td>discard &amp; feed</td></tr>
+      </table>
+      <p style="margin-top: 1.2rem;"><strong>→ common mistakes:</strong> overfeeding, cold water shock, ignoring aroma shifts. A healthy starter smells fruity, nutty, never acetone.</p>
+      <p style="font-size:0.95rem; background: #e7dbcc40; padding: 0.8rem 1.2rem; border-radius: 80px;">tip: use whole rye for a robust culture.</p>
+    </div>
+    <div class="grain-visual">
+      <span>“starter diary”</span>
+    </div>
+  </section>
+
+  <!-- archive collection (instead of latest posts) -->
+  <section class="archive-collection">
+    <div class="archive-item"><span class="num">01</span><h4>Baking with ancient emmer</h4><span class="category">grain</span></div>
+    <div class="archive-item"><span class="num">02</span><h4>Steam injection at home</h4><span class="category">technique</span></div>
+    <div class="archive-item"><span class="num">03</span><h4>Dough hydration tables</h4><span class="category">reference</span></div>
+    <div class="archive-item"><span class="num">04</span><h4>Bread as social ritual</h4><span class="category">culture</span></div>
+  </section>
+
+  <!-- footer: premium, unique -->
+  <footer class="footer-premium">
+    <div class="col">
+      <strong>Nutmeg Breadsmith Almanac</strong>
+      <p>Founded in the spirit of the old-world mill, we document the craft of bread with reverence and rigor.</p>
+      <p style="font-size:0.8rem; margin-top: 0.2rem;">© 2026 · almanac</p>
+    </div>
+    <div class="col">
+      <strong>pages</strong>
+      <ul><li>About</li><li>Authors</li><li>Archive</li><li>Resources</li><li>FAQ</li></ul>
+    </div>
+    <div class="col">
+      <strong>policies</strong>
+      <ul><li>Editorial Policy</li><li>Privacy &amp; Terms</li><li>Cookie Policy</li><li>Disclaimer</li><li>Sitemap</li></ul>
+    </div>
+    <div class="col">
+      <strong>connect</strong>
+      <ul><li>Substack</li><li>Instagram</li><li>Newsletter</li><li>Contact</li></ul>
+    </div>
+  </footer>
+  <div class="footer-bottom">
+    <span>✦  handcrafted · authority blog · est. 1847 (digital)</span>
+    <span>ethical · ad-light · no templates</span>
+  </div>
+</div>
+<!-- minimal images: hero, category, feature, infographic are abstracted via css/patterns to keep 90% content -->
+</body>
+</html>
